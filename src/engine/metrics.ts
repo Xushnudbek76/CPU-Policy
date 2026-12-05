@@ -29,8 +29,8 @@ export function computeSimulationMetrics(
       priority: process.priority,
       completionTime,
       turnaroundTime,
-      waitingTime: Math.max(0, turnaroundTime - process.burstTime),
-      responseTime: Math.max(0, firstStart - process.arrivalTime),
+      waitingTime: turnaroundTime - process.burstTime,
+      responseTime: firstStart - process.arrivalTime,
     };
   });
 

@@ -1,12 +1,47 @@
 # CPU Policy Lab
 
-A comparative CPU scheduling simulator built with React, TypeScript, Vite, Tailwind CSS, and Vitest. Run the same workload across **FCFS**, **SJF**, **Round Robin**, **Priority with Aging**, and **MLFQ** to explore trade-offs between waiting time, responsiveness, fairness, and throughput.
+CPU Policy Lab is an interactive simulator for studying how operating systems
+allocate processor time. It runs one workload through five policies and presents
+their execution timelines and metrics so users can compare waiting time,
+turnaround, response time, throughput, utilization, and fairness.
 
-## Getting started
+## Scheduling policies
+
+- **FCFS (First-Come, First-Served):** non-preemptive execution in arrival order.
+- **SJF (Shortest Job First):** non-preemptive selection of the shortest available
+  job.
+- **RR (Round Robin):** preemptive time-sharing with a configurable quantum.
+- **Priority + Aging:** non-preemptive priority selection, with aging to reduce
+  starvation among waiting processes.
+- **MLFQ (Multilevel Feedback Queue):** three priority queues; jobs use RR in the
+  first two levels, FCFS in the lowest, and periodic priority boosts.
+
+## Architecture
+
+- `src/components/` contains the workload editor, timeline, metrics, and insights
+  interface.
+- `src/engine/` implements each policy, shared metric calculations, and
+  cross-policy analysis.
+- `src/data/presets.ts` supplies example workloads; `src/types/scheduler.ts`
+  defines the contracts shared by the interface and scheduling engine.
+- `src/engine/__tests__/` contains Vitest tests for policy behavior and metrics.
+
+## Contributions
+
+- **Xushnudbek:** React interface, project setup, FCFS implementation, and base
+  engine/UI integration.
+- **Nazarbek:** SJF and Priority with Aging implementations and related tests.
+- **Bisyorbek:** Round Robin, MLFQ, policy trade-off analysis, tests, and project
+  documentation.
+
+## Setup and commands
+
+Install the locked dependencies, start the development server, run tests, and
+build the production bundle with:
 
 ```sh
-npm install
+npm ci
 npm run dev
+npm test
+npm run build
 ```
-
-Run the test suite with `npm test` and create a production build with `npm run build`.

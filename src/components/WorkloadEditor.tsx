@@ -122,6 +122,9 @@ export function WorkloadEditor({
           </tbody>
         </table>
       </div>
+      <p className="priority-convention">
+        Priority: smaller number = higher priority (1 is highest)
+      </p>
 
       <div className="config-sliders">
         <label className="slider-control">

@@ -8,7 +8,6 @@ export function runPriorityAging(processes: Process[], config: SimConfig): Simul
       (left, right) =>
         left.arrivalTime - right.arrivalTime || left.id.localeCompare(right.id),
     );
-  const remaining = new Map(pending.map((process) => [process.id, process.burstTime]));
   const waitingTime = new Map(pending.map((process) => [process.id, 0]));
   const ready: Process[] = [];
   const gantt: GanttSegment[] = [];
@@ -92,7 +91,7 @@ export function runPriorityAging(processes: Process[], config: SimConfig): Simul
 
     ready.splice(ready.indexOf(process), 1);
     waitingTime.set(process.id, 0);
-    const duration = Math.min(1, remaining.get(process.id) ?? 0);
+    const duration = process.burstTime;
     const runEnd = time + duration;
     appendSegment(process.id, time, runEnd);
 
@@ -104,11 +103,6 @@ export function runPriorityAging(processes: Process[], config: SimConfig): Simul
     }
     addArrivalsThrough(runEnd, time);
     time = runEnd;
-    remaining.set(process.id, (remaining.get(process.id) ?? 0) - duration);
-
-    if ((remaining.get(process.id) ?? 0) > 0) {
-      ready.push(process);
-    }
     previousProcessId = process.id;
   }
 

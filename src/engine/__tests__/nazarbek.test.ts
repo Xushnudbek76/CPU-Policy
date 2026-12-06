@@ -75,6 +75,20 @@ describe('runSJF', () => {
 });
 
 describe('runPriorityAging', () => {
+  it('does not preempt a running process when a higher-priority process arrives', () => {
+    const processes: Process[] = [
+      { id: 'P1', name: 'Running', arrivalTime: 0, burstTime: 4, priority: 1 },
+      { id: 'P2', name: 'Higher priority', arrivalTime: 1, burstTime: 1, priority: 0 },
+    ];
+
+    const result = runPriorityAging(processes, config);
+
+    expect(result.gantt).toEqual([
+      { processId: 'P1', start: 0, end: 4 },
+      { processId: 'P2', start: 4, end: 5 },
+    ]);
+  });
+
   it('lets an aging low-priority process run ahead of continued high-priority arrivals', () => {
     const processes: Process[] = [
       { id: 'ZLOW', name: 'Low priority', arrivalTime: 0, burstTime: 1, priority: 5 },

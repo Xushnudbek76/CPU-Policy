@@ -20,7 +20,7 @@ function runMultilevelFeedbackQueue(processes: Process[], config: SimConfig): Ga
         left.process.arrivalTime - right.process.arrivalTime || left.order - right.order,
     );
   const q0 = Math.max(1, config.quantum);
-  const quantumForLevel = [q0, q0 * 2] as const;
+  const q1 = q0 * 2;
   const queues: [MLFQJob[], MLFQJob[], MLFQJob[]] = [[], [], []];
   const remaining = new Map(processes.map((process) => [process.id, process.burstTime]));
   const gantt: GanttSegment[] = [];
@@ -95,7 +95,9 @@ function runMultilevelFeedbackQueue(processes: Process[], config: SimConfig): Ga
 
     const remainingTime = remaining.get(job.process.id) ?? 0;
     const quantumRemaining =
-      job.level < 2 ? job.quantumRemaining ?? quantumForLevel[job.level] : Infinity;
+      job.level < 2
+        ? job.quantumRemaining ?? (job.level === 0 ? q0 : q1)
+        : Infinity;
     const nextHigherPriorityArrival =
       job.level > 0 && nextArrival < pending.length
         ? pending[nextArrival].process.arrivalTime
@@ -132,7 +134,8 @@ function runMultilevelFeedbackQueue(processes: Process[], config: SimConfig): Ga
       queues[nextLevel].push({
         process: job.process,
         level: nextLevel,
-        quantumRemaining: nextLevel < 2 ? quantumForLevel[nextLevel] : null,
+        quantumRemaining:
+          nextLevel === 0 ? q0 : nextLevel === 1 ? q1 : null,
       });
     } else if (unfinished && arrivalAtBoundary) {
       queues[job.level].unshift(job);

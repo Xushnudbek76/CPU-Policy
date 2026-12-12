@@ -1,6 +1,6 @@
 import { runFCFS } from './fcfs';
 import { runMLFQ } from './mlfq';
-import { runPriorityAging } from './priority';
+import { runPriority } from './priority';
 import { runRR } from './rr';
 import { runSJF } from './sjf';
 import type { Process, SimConfig, SimulationResult } from '../types/scheduler';
@@ -10,7 +10,7 @@ export function runAllPolicies(processes: Process[], config: SimConfig): Simulat
     runFCFS(processes, config),
     runSJF(processes, config),
     runRR(processes, config),
-    runPriorityAging(processes, config),
+    runPriority(processes, config),
     runMLFQ(processes, config),
   ];
 }

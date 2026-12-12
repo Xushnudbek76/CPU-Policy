@@ -435,6 +435,22 @@ button {
 .slider-control b { color: #a9a4ff; font-family: "DM Mono", monospace; font-size: 10px; font-weight: 400; white-space: nowrap; }
 .slider-control small { color: var(--subtle); font-size: 10px; }
 .slider-control input { width: 100%; height: 4px; margin: 3px 0; accent-color: #9a92ff; cursor: pointer; }
+.quantum-controls { display: flex; align-items: center; gap: 12px; }
+.quantum-controls > input[type="range"] { flex: 1; }
+.slider-control input.quantum-number-input {
+  flex: 0 0 72px;
+  width: 72px;
+  height: 30px;
+  margin: 0;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--input);
+  color: var(--text);
+  font-family: "DM Mono", ui-monospace, monospace;
+  font-size: 11px;
+  cursor: text;
+}
 
 .timeline-length,
 .tick-pill { color: var(--muted); font-family: "DM Mono", monospace; font-size: 10px; font-weight: 400; }
@@ -461,6 +477,7 @@ button {
 .gantt-row:hover,
 .selected-gantt-row { border-color: var(--line); background: rgba(255, 255, 255, 0.045); }
 .gantt-policy-name { padding-left: 9px; color: var(--muted); font-family: "DM Mono", monospace; font-size: 10px; }
+.execution-order { margin: 5px 0 0 102px; color: var(--muted); font-family: "DM Mono", monospace; font-size: 9px; }
 .selected-gantt-row .gantt-policy-name { color: #b6b0ff; }
 .gantt-track { display: flex; height: 30px; overflow: hidden; border-radius: 8px; background: rgba(255, 255, 255, 0.035); }
 .gantt-segment {
@@ -522,7 +539,7 @@ button {
 .remaining-time strong { font-family: "DM Mono", monospace; font-size: 12px; font-variant-numeric: tabular-nums; }
 .muted-copy { color: var(--muted); font-size: 12px; }
 
-.kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 11px; }
 .kpi-card { display: flex; flex-direction: column; gap: 8px; min-height: 112px; padding: 15px; }
 .kpi-card > span { color: var(--muted); font-size: 10px; }
 .kpi-card strong { color: var(--text); font-size: 20px; font-weight: 550; letter-spacing: -0.04em; }

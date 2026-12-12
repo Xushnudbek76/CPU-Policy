@@ -11,8 +11,9 @@ turnaround, response time, throughput, utilization, and fairness.
 - **SJF (Shortest Job First):** non-preemptive selection of the shortest available
   job.
 - **RR (Round Robin):** preemptive time-sharing with a configurable quantum.
-- **Priority + Aging:** non-preemptive priority selection, with aging to reduce
-  starvation among waiting processes.
+- **Priority:** non-preemptive priority selection. Smaller priority numbers mean
+  higher priority (1 is highest). Aging is optional and can be enabled with an
+  aging interval.
 - **MLFQ (Multilevel Feedback Queue):** three priority queues; jobs use RR in the
   first two levels, FCFS in the lowest, and periodic priority boosts.
 

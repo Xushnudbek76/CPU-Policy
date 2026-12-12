@@ -55,39 +55,46 @@ export function GanttArena({
         </div>
         <div className="gantt-rows">
           {results.map((result) => (
-            <button
-              aria-pressed={selectedPolicyId === result.policyId}
-              className={`gantt-row ${selectedPolicyId === result.policyId ? 'selected-gantt-row' : ''}`}
-              key={result.policyId}
-              onClick={() => onSelectedPolicyChange(result.policyId)}
-              type="button"
-            >
-              <span className="gantt-policy-name">{result.policyId}</span>
-              <span className="gantt-track">
-                {result.gantt.map((segment, index) => {
-                  const duration = Math.max(0, segment.end - segment.start);
-                  const isSpecial = segment.processId === 'IDLE' || segment.processId === 'CS';
-                  const name = isSpecial
-                    ? segment.processId
-                    : processes.find(({ id }) => id === segment.processId)?.name ?? segment.processId;
-                  return (
-                    <span
-                      className={`gantt-segment ${isSpecial ? `segment-${segment.processId.toLowerCase()}` : ''}`}
-                      key={`${segment.processId}-${segment.start}-${index}`}
-                      style={{
-                        backgroundColor: isSpecial ? undefined : colorById.get(segment.processId) ?? '#8b9cff',
-                        flexGrow: duration,
-                        flexBasis: 0,
-                        minWidth: duration === 0 ? 2 : undefined,
-                      }}
-                      title={`${name}: ${segment.start.toFixed(2)}–${segment.end.toFixed(2)}`}
-                    >
-                      {duration / totalTime > 0.035 && (isSpecial ? segment.processId : segment.processId)}
-                    </span>
-                  );
-                })}
-              </span>
-            </button>
+            <div key={result.policyId}>
+              <button
+                aria-pressed={selectedPolicyId === result.policyId}
+                className={`gantt-row ${selectedPolicyId === result.policyId ? 'selected-gantt-row' : ''}`}
+                onClick={() => onSelectedPolicyChange(result.policyId)}
+                type="button"
+              >
+                <span className="gantt-policy-name">{result.policyId}</span>
+                <span className="gantt-track">
+                  {result.gantt.map((segment, index) => {
+                    const duration = Math.max(0, segment.end - segment.start);
+                    const isSpecial = segment.processId === 'IDLE' || segment.processId === 'CS';
+                    const name = isSpecial
+                      ? segment.processId
+                      : processes.find(({ id }) => id === segment.processId)?.name ?? segment.processId;
+                    return (
+                      <span
+                        className={`gantt-segment ${isSpecial ? `segment-${segment.processId.toLowerCase()}` : ''}`}
+                        key={`${segment.processId}-${segment.start}-${index}`}
+                        style={{
+                          backgroundColor: isSpecial ? undefined : colorById.get(segment.processId) ?? '#8b9cff',
+                          flexGrow: duration,
+                          flexBasis: 0,
+                          minWidth: duration === 0 ? 2 : undefined,
+                        }}
+                        title={`${name}: ${segment.start.toFixed(2)}–${segment.end.toFixed(2)}`}
+                      >
+                        {duration / totalTime > 0.035 && segment.processId}
+                      </span>
+                    );
+                  })}
+                </span>
+              </button>
+              <p className="execution-order">
+                {result.policyId}: {result.gantt
+                  .filter(({ processId }) => processId !== 'IDLE' && processId !== 'CS')
+                  .map(({ processId }) => processId)
+                  .join(' → ') || 'No execution'}
+              </p>
+            </div>
           ))}
         </div>
       </div>

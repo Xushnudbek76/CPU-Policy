@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import type { Process } from '../types/scheduler';
 
 type WorkloadEditorProps = {
@@ -12,6 +13,47 @@ type WorkloadEditorProps = {
 };
 
 const colors = ['#77d7ed', '#b69cff', '#6ee7b7', '#ffbd7a', '#ff83aa', '#87a8ff'];
+
+function DraftNumberInput({
+  ariaLabel,
+  value,
+  min,
+  onCommit,
+  className = 'number-input',
+}: {
+  ariaLabel: string;
+  value: number;
+  min: number;
+  onCommit: (value: number) => void;
+  className?: string;
+}) {
+  const [draft, setDraft] = useState(String(value));
+
+  useEffect(() => {
+    setDraft(String(value));
+  }, [value]);
+
+  const commitDraft = (nextDraft: string) => {
+    setDraft(nextDraft);
+    if (!/^-?\d+$/.test(nextDraft)) return;
+    const parsed = Number(nextDraft);
+    if (!Number.isSafeInteger(parsed) || parsed < min) return;
+    onCommit(parsed);
+  };
+
+  return (
+    <input
+      aria-label={ariaLabel}
+      className={className}
+      min={min}
+      onBlur={() => setDraft(String(value))}
+      onChange={(event) => commitDraft(event.target.value)}
+      step={1}
+      type="number"
+      value={draft}
+    />
+  );
+}
 
 export function WorkloadEditor({
   processes,
@@ -93,13 +135,17 @@ export function WorkloadEditor({
                 </td>
                 {(['arrivalTime', 'burstTime', 'priority'] as const).map((field) => (
                   <td key={field}>
-                    <input
-                      aria-label={`${process.name} ${field}`}
-                      className="number-input"
-                      min={0}
-                      type="number"
+                    <DraftNumberInput
+                      ariaLabel={`${process.name} ${field}`}
+                      min={field === 'burstTime' ? 1 : 0}
+                      onCommit={(value) =>
+                        onChange(
+                          processes.map((item) =>
+                            item.id === process.id ? { ...item, [field]: value } : item,
+                          ),
+                        )
+                      }
                       value={process[field]}
-                      onChange={(event) => updateProcess(process.id, field, event.target.value)}
                     />
                   </td>
                 ))}
@@ -127,11 +173,27 @@ export function WorkloadEditor({
       </p>
 
       <div className="config-sliders">
-        <label className="slider-control">
+        <div className="slider-control">
           <span><strong>Round Robin quantum</strong><b>q = {quantum}</b></span>
-          <input max={10} min={1} onChange={(event) => onQuantumChange(Number(event.target.value))} type="range" value={quantum} />
+          <div className="quantum-controls">
+            <input
+              aria-label="Round Robin quantum slider"
+              max={10}
+              min={1}
+              onChange={(event) => onQuantumChange(Number(event.target.value))}
+              type="range"
+              value={Math.min(10, Math.max(1, quantum))}
+            />
+            <DraftNumberInput
+              ariaLabel="Round Robin quantum"
+              className="quantum-number-input"
+              min={1}
+              onCommit={onQuantumChange}
+              value={quantum}
+            />
+          </div>
           <small>Time slice per turn · 1–10</small>
-        </label>
+        </div>
         <label className="slider-control">
           <span><strong>Context switch overhead</strong><b>{contextSwitchCost.toFixed(2)}</b></span>
           <input max={2} min={0} onChange={(event) => onContextSwitchCostChange(Number(event.target.value))} step={0.25} type="range" value={contextSwitchCost} />

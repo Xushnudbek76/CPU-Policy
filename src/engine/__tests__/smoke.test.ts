@@ -15,7 +15,7 @@ describe('runAllPolicies', () => {
       'FCFS',
       'SJF',
       'RR',
-      'PRIORITY_AGING',
+      'PRIORITY',
       'MLFQ',
     ]);
   });

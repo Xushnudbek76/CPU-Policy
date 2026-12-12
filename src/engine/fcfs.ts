@@ -3,7 +3,9 @@ import type { GanttSegment, Process, SimConfig, SimulationResult } from '../type
 
 export function runFCFS(processes: Process[], config: SimConfig): SimulationResult {
   const orderedProcesses = [...processes].sort(
-    (left, right) => left.arrivalTime - right.arrivalTime || left.id.localeCompare(right.id),
+    (left, right) =>
+      left.arrivalTime - right.arrivalTime ||
+      left.id.localeCompare(right.id, undefined, { numeric: true }),
   );
   const gantt: GanttSegment[] = [];
   let time = 0;

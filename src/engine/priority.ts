@@ -1,12 +1,13 @@
 import { computeSimulationMetrics } from './metrics';
 import type { GanttSegment, Process, SimConfig, SimulationResult } from '../types/scheduler';
 
-export function runPriorityAging(processes: Process[], config: SimConfig): SimulationResult {
+export function runPriority(processes: Process[], config: SimConfig): SimulationResult {
   const pending = processes
     .filter(({ burstTime }) => burstTime > 0)
     .sort(
       (left, right) =>
-        left.arrivalTime - right.arrivalTime || left.id.localeCompare(right.id),
+        left.arrivalTime - right.arrivalTime ||
+        left.id.localeCompare(right.id, undefined, { numeric: true }),
     );
   const waitingTime = new Map(pending.map((process) => [process.id, 0]));
   const ready: Process[] = [];
@@ -53,7 +54,7 @@ export function runPriorityAging(processes: Process[], config: SimConfig): Simul
       return (
         leftPriority - rightPriority ||
         left.arrivalTime - right.arrivalTime ||
-        left.id.localeCompare(right.id)
+        left.id.localeCompare(right.id, undefined, { numeric: true })
       );
     })[0];
 
@@ -107,9 +108,11 @@ export function runPriorityAging(processes: Process[], config: SimConfig): Simul
   }
 
   return computeSimulationMetrics(
-    'PRIORITY_AGING',
-    'Priority with Aging',
+    'PRIORITY',
+    agingInterval > 0 ? 'Priority with Aging' : 'Priority (non-preemptive)',
     processes,
     gantt,
   );
 }
+
+export const runPriorityAging = runPriority;

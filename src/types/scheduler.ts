@@ -1,4 +1,4 @@
-export type PolicyId = 'FCFS' | 'SJF' | 'RR' | 'PRIORITY_AGING' | 'MLFQ';
+export type PolicyId = 'FCFS' | 'SJF' | 'RR' | 'PRIORITY' | 'MLFQ';
 
 export type Process = {
   id: string;
@@ -63,9 +63,9 @@ export type WorkloadPreset = {
 };
 
 export type TradeoffInsight = {
-  bestResponsePolicy: PolicyId;
-  bestThroughputPolicy: PolicyId;
-  fairestPolicy: PolicyId;
+  bestResponsePolicy: PolicyId | 'All tie';
+  bestThroughputPolicy: PolicyId | 'All tie';
+  fairestPolicy: PolicyId | 'All tie';
   starvationWarnings: string[];
   bullets: string[];
 };

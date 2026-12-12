@@ -14,7 +14,7 @@ export function runSJF(processes: Process[], config: SimConfig): SimulationResul
         (left, right) =>
           left.burstTime - right.burstTime ||
           left.arrivalTime - right.arrivalTime ||
-          left.id.localeCompare(right.id),
+          left.id.localeCompare(right.id, undefined, { numeric: true }),
       );
 
     if (available.length === 0) {

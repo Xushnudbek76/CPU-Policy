@@ -18,7 +18,7 @@ function App() {
   const [selectedPreset, setSelectedPreset] = useState(initialPreset.id);
   const [quantum, setQuantum] = useState(initialPreset.recommendedQuantum);
   const [contextSwitchCost, setContextSwitchCost] = useState(0);
-  const [agingInterval, setAgingInterval] = useState(5);
+  const [agingInterval, setAgingInterval] = useState(0);
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [tick, setTick] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);

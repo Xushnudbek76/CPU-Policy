@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Process, SimConfig } from '../../types/scheduler';
 import { computeSimulationMetrics } from '../metrics';
-import { runPriorityAging } from '../priority';
+import { runPriority } from '../priority';
 import { runSJF } from '../sjf';
 
 const config: SimConfig = { quantum: 2, contextSwitchCost: 0 };
@@ -74,14 +74,14 @@ describe('runSJF', () => {
   });
 });
 
-describe('runPriorityAging', () => {
+describe('runPriority', () => {
   it('does not preempt a running process when a higher-priority process arrives', () => {
     const processes: Process[] = [
       { id: 'P1', name: 'Running', arrivalTime: 0, burstTime: 4, priority: 1 },
       { id: 'P2', name: 'Higher priority', arrivalTime: 1, burstTime: 1, priority: 0 },
     ];
 
-    const result = runPriorityAging(processes, config);
+    const result = runPriority(processes, config);
 
     expect(result.gantt).toEqual([
       { processId: 'P1', start: 0, end: 4 },
@@ -99,7 +99,7 @@ describe('runPriorityAging', () => {
       { id: 'H4', name: 'High 4', arrivalTime: 7, burstTime: 2, priority: 1 },
     ];
 
-    const result = runPriorityAging(processes, { ...config, agingInterval: 2 });
+    const result = runPriority(processes, { ...config, agingInterval: 2 });
     const lowPriorityStart = result.gantt.findIndex(({ processId }) => processId === 'ZLOW');
     const finalHighPriorityStart = result.gantt.findIndex(({ processId }) => processId === 'H4');
 
@@ -113,7 +113,7 @@ describe('runPriorityAging', () => {
       { id: 'P2', name: 'Later', arrivalTime: 3, burstTime: 1, priority: 1 },
     ];
 
-    const result = runPriorityAging(processes, {
+    const result = runPriority(processes, {
       ...config,
       contextSwitchCost: 0.5,
     });
